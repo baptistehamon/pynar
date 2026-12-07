@@ -79,7 +79,7 @@ def reduction_factor_photoperiod_index( # rfpi
         Reduction factor for photoperiod index ranging from 0 to 1.
     """
     rfpi = (1 - sensiphot) * (phoi - phosat) / (phosat - phobase) + 1
-    return rfpi.clip(min=0, max=1).rename('reduction_factor_photoperiod_index')
+    return rfpi.clip(min=sensiphot, max=1).rename('reduction_factor_photoperiod_index')
 
 def vernalisation_index( # jvi
         tas: xr.DataArray,
